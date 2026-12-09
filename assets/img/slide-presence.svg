@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070E28"/>
+      <stop offset="55%" stop-color="#0B1F5C"/>
+      <stop offset="100%" stop-color="#061233"/>
+    </linearGradient>
+    <radialGradient id="glowB" cx="0.25" cy="0.25" r="0.6">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowO" cx="0.82" cy="0.78" r="0.55">
+      <stop offset="0%" stop-color="#FF7A00" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FF7A00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#FF8A00"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg1)"/>
+  <rect width="960" height="540" fill="url(#glowB)"/>
+  <rect width="960" height="540" fill="url(#glowO)"/>
+  <!-- Subtle Tech Grid -->
+  <g stroke="#3B82F6" stroke-opacity="0.14" stroke-width="1">
+    <path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960"/>
+    <path d="M120 0V540M240 0V540M360 0V540M480 0V540M600 0V540M720 0V540M840 0V540"/>
+  </g>
+  <!-- Main Browser Glass Mockup -->
+  <rect x="88" y="68" width="560" height="390" rx="18" fill="#0F1B3D" fill-opacity="0.88" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="88" y="68" width="560" height="44" rx="18" fill="#172856"/>
+  <circle cx="118" cy="90" r="6" fill="#FF5F56"/>
+  <circle cx="140" cy="90" r="6" fill="#FFBD2E"/>
+  <circle cx="162" cy="90" r="6" fill="#27C93F"/>
+  <rect x="200" y="79" width="290" height="22" rx="11" fill="#0A1433" stroke="#3B82F6" stroke-opacity="0.4"/>
+  <text x="220" y="94" fill="#93C5FD" font-family="monospace" font-size="12">https://www.vinnybrother.com</text>
+
+  <!-- Search Ranking Card inside Browser -->
+  <rect x="118" y="136" width="320" height="128" rx="12" fill="#14244F" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <rect x="138" y="154" width="90" height="22" rx="11" fill="#053CE0"/>
+  <text x="152" y="169" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">#1 GOOGLE</text>
+  <text x="138" y="202" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="700">Your Business Website</text>
+  <text x="138" y="226" fill="#CBD5E1" font-family="sans-serif" font-size="13">Google Business Profile + Fast SEO</text>
+  <rect x="138" y="242" width="160" height="6" rx="3" fill="url(#accentGrad)"/>
+
+  <!-- Speed Gauge Card -->
+  <rect x="458" y="136" width="160" height="128" rx="12" fill="#14244F" stroke="#FF8A00" stroke-opacity="0.5"/>
+  <circle cx="538" cy="192" r="36" stroke="#1E3A8A" stroke-width="8"/>
+  <circle cx="538" cy="192" r="36" stroke="#22C55E" stroke-width="8" stroke-dasharray="215 240" stroke-linecap="round" transform="rotate(-90 538 192)"/>
+  <text x="515" y="198" fill="#FFFFFF" font-family="sans-serif" font-size="20" font-weight="800">99</text>
+  <text x="498" y="248" fill="#86EFAC" font-family="monospace" font-size="11" font-weight="600">SPEED SCORE</text>
+
+  <!-- Growth Chart Card -->
+  <rect x="118" y="284" width="500" height="148" rx="12" fill="#0B1535" stroke="#3B82F6" stroke-opacity="0.35"/>
+  <text x="140" y="312" fill="#93C5FD" font-family="monospace" font-size="12">ORGANIC SEARCH TRAFFIC // +245% LIFT</text>
+  <path d="M142 406 L210 388 L280 392 L350 356 L425 362 L505 322 L592 298" stroke="url(#accentGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="592" cy="298" r="7" fill="#FF8A00"/>
+  <circle cx="592" cy="298" r="14" stroke="#FF8A00" stroke-opacity="0.4" stroke-width="2"/>
+
+  <!-- Floating Right Mobile Preview -->
+  <rect x="688" y="110" width="190" height="340" rx="26" fill="#0F1B3D" stroke="#FF8A00" stroke-width="2"/>
+  <rect x="752" y="124" width="62" height="6" rx="3" fill="#334155"/>
+  <rect x="706" y="148" width="154" height="84" rx="12" fill="#053CE0"/>
+  <text x="724" y="184" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="800">VINNY</text>
+  <text x="724" y="206" fill="#FFB020" font-family="sans-serif" font-size="15" font-weight="700">BROTHER</text>
+  <rect x="706" y="248" width="154" height="50" rx="10" fill="#172856"/>
+  <circle cx="732" cy="273" r="12" fill="#FF8A00"/>
+  <text x="752" y="278" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="600">Maps Verified</text>
+  <rect x="706" y="312" width="154" height="44" rx="10" fill="#15803D"/>
+  <text x="734" y="339" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="700">WhatsApp 1-Click</text>
+  <rect x="706" y="368" width="154" height="44" rx="10" fill="#FF8A00"/>
+  <text x="742" y="395" fill="#070E28" font-family="sans-serif" font-size="13" font-weight="800">Call Now</text>
+</svg>

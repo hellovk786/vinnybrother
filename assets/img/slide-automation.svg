@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#051326"/>
+      <stop offset="55%" stop-color="#0C214A"/>
+      <stop offset="100%" stop-color="#0B112E"/>
+    </linearGradient>
+    <radialGradient id="glow3G" cx="0.24" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow3O" cx="0.78" cy="0.7" r="0.55">
+      <stop offset="0%" stop-color="#FF8A00" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FF8A00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg3)"/>
+  <rect width="960" height="540" fill="url(#glow3G)"/>
+  <rect width="960" height="540" fill="url(#glow3O)"/>
+
+  <!-- Connection Beams -->
+  <path d="M270 190 C360 190 380 270 480 270" stroke="#22C55E" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M270 355 C360 355 380 270 480 270" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M480 270 C580 270 600 185 685 185" stroke="#FF8A00" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M480 270 C580 270 600 355 685 355" stroke="#A78BFA" stroke-width="3" stroke-dasharray="8 6"/>
+
+  <!-- Left Node 1: WhatsApp Automation -->
+  <rect x="68" y="122" width="220" height="130" rx="16" fill="#0F2933" stroke="#22C55E" stroke-width="1.5"/>
+  <circle cx="106" cy="162" r="18" fill="#16A34A"/>
+  <text x="136" y="167" fill="#FFF" font-family="sans-serif" font-size="16" font-weight="700">WhatsApp Bot</text>
+  <rect x="90" y="194" width="174" height="36" rx="8" fill="#133A42"/>
+  <text x="104" y="217" fill="#86EFAC" font-family="monospace" font-size="12">Instant 24/7 Replies</text>
+
+  <!-- Left Node 2: AI Assistant -->
+  <rect x="68" y="288" width="220" height="130" rx="16" fill="#111C44" stroke="#38BDF8" stroke-width="1.5"/>
+  <circle cx="106" cy="328" r="18" fill="#0284C7"/>
+  <text x="97" y="333" fill="#FFF" font-family="sans-serif" font-size="13" font-weight="800">AI</text>
+  <text x="136" y="333" fill="#FFF" font-family="sans-serif" font-size="16" font-weight="700">AI Smart Tools</text>
+  <rect x="90" y="360" width="174" height="36" rx="8" fill="#172A5E"/>
+  <text x="104" y="383" fill="#BAE6FD" font-family="monospace" font-size="12">Auto Lead Scoring</text>
+
+  <!-- Center Hub -->
+  <circle cx="480" cy="270" r="76" fill="#053CE0" stroke="#60A5FA" stroke-width="3"/>
+  <circle cx="480" cy="270" r="96" stroke="#FF8A00" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="444" y="264" fill="#FFF" font-family="sans-serif" font-size="28" font-weight="800" font-style="italic">VB</text>
+  <text x="424" y="294" fill="#FFB020" font-family="monospace" font-size="12" font-weight="700">AUTOMATION</text>
+
+  <!-- Right Node 1: Business Dashboard -->
+  <rect x="672" y="114" width="220" height="140" rx="16" fill="#171E42" stroke="#FF8A00" stroke-width="1.5"/>
+  <text x="694" y="148" fill="#FFB020" font-family="monospace" font-size="12" font-weight="700">BUSINESS DASHBOARD</text>
+  <rect x="694" y="168" width="80" height="62" rx="10" fill="#232E62"/>
+  <text x="708" y="198" fill="#FFF" font-family="sans-serif" font-size="18" font-weight="800">₹35K</text>
+  <text x="708" y="218" fill="#93C5FD" font-family="sans-serif" font-size="10">Growth Plan</text>
+  <rect x="786" y="168" width="84" height="62" rx="10" fill="#232E62"/>
+  <text x="800" y="198" fill="#4ADE80" font-family="sans-serif" font-size="18" font-weight="800">100%</text>
+  <text x="800" y="218" fill="#93C5FD" font-family="sans-serif" font-size="10">Tracked</text>
+
+  <!-- Right Node 2: Google Sheet & Client Sync -->
+  <rect x="672" y="286" width="220" height="134" rx="16" fill="#181740" stroke="#A78BFA" stroke-width="1.5"/>
+  <text x="694" y="320" fill="#DDD6FE" font-family="monospace" font-size="12" font-weight="700">LIVE WORK DETAILS</text>
+  <rect x="694" y="338" width="176" height="24" rx="6" fill="#25245E"/>
+  <text x="706" y="354" fill="#86EFAC" font-family="sans-serif" font-size="11" font-weight="600">&#8226; Digital Marketing (Active)</text>
+  <rect x="694" y="370" width="176" height="24" rx="6" fill="#25245E"/>
+  <text x="706" y="386" fill="#FDE68A" font-family="sans-serif" font-size="11" font-weight="600">&#8226; SEO &amp; Brand Design</text>
+</svg>

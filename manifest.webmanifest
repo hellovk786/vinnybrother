@@ -1,0 +1,16 @@
+{
+  "name": "Vinny Brother — Your Business's Digital Partner",
+  "short_name": "Vinny Brother",
+  "description": "You Handle Your Business — We Handle Your Digital Growth. Online Presence, Brand Identity, Customers & Sales, and Easy Business Operations.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#053CE0",
+  "icons": [
+    {
+      "src": "assets/img/vb-logo.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg"
+    }
+  ]
+}
