@@ -13,6 +13,7 @@
  * 5. Paste that URL into GOOGLE_SHEET_WEBHOOK_URL inside assets/js/app.js
  */
 
+const SPREADSHEET_ID = '1RIxR7bEyHYX2JA5SOLLYP5c4GzvnvVIUn_jlj6Y4t2U';
 const LEADS_SHEET_NAME = 'Website Leads';
 const HEADERS = [
   'Ref ID',
@@ -27,8 +28,10 @@ const HEADERS = [
 ];
 
 function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SPREADSHEET_ID);
     let sheet = ss.getSheetByName(LEADS_SHEET_NAME);
 
     if (!sheet) {
@@ -67,6 +70,8 @@ function doPost(e) {
       ok: false,
       error: err && err.message ? err.message : String(err),
     });
+  } finally {
+    lock.releaseLock();
   }
 }
 

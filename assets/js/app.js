@@ -495,7 +495,7 @@ function initAuditForms() {
       if (!name && nameEl) invalidFields.push(nameEl);
 
       const phoneDigits = phone.replace(/\D/g, '').length;
-      const phoneValid = Boolean(phone) && phoneDigits >= 10 && phoneDigits <= 15 && /^[+\d\s()-]{10,20}$/.test(phone);
+      const phoneValid = Boolean(phone) && phoneDigits >= 10 && phoneDigits <= 15 && !/[a-zA-Z]/.test(phone);
       if (!phoneValid && phoneEl) invalidFields.push(phoneEl);
 
       const emailValid = Boolean(email) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -504,7 +504,7 @@ function initAuditForms() {
       if (!address && addressEl) invalidFields.push(addressEl);
       if (!message && messageEl) invalidFields.push(messageEl);
 
-      if (invalidFields.length > 1) {
+      if (!name && !phone && !email && !address && !message) {
         errorMsg = 'Please fill in your Name, Mobile Number, Email ID, Address, and Message / Services.';
       } else if (!name) {
         errorMsg = 'Please enter your Name.';
@@ -549,7 +549,14 @@ function initAuditForms() {
             sourcePage: window.location.pathname || '/index.html',
           });
 
-          try {
+          if (GOOGLE_SHEET_WEBHOOK_URL.includes('script.google.com')) {
+            await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              body: sheetParams,
+            });
+            savedToSheet = true;
+          } else {
             const sheetRes = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
               method: 'POST',
               body: sheetParams,
@@ -557,13 +564,6 @@ function initAuditForms() {
             if (!sheetRes.ok) {
               throw new Error('Google Sheet webhook returned non-OK status.');
             }
-            savedToSheet = true;
-          } catch (_) {
-            await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              body: sheetParams,
-            });
             savedToSheet = true;
           }
         }
