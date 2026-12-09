@@ -785,55 +785,35 @@
           <form class="audit-form" data-audit-form novalidate>
             <div class="form-row-2">
               <div class="field">
-                <label for="home-name">Your Name *</label>
-                <input type="text" id="home-name" name="name" placeholder="Rohan Verma" required>
+                <label for="home-name">Name *</label>
+                <input type="text" id="home-name" name="name" placeholder="Rohan Verma" autocomplete="name" required>
               </div>
               <div class="field">
-                <label for="home-email">Email Address *</label>
-                <input type="email" id="home-email" name="email" placeholder="rohan@yourbusiness.com" required>
+                <label for="home-phone">Mobile Number *</label>
+                <input type="tel" id="home-phone" name="phone" placeholder="+91 95340 60356" autocomplete="tel" required>
               </div>
             </div>
 
             <div class="form-row-2">
               <div class="field">
-                <label for="home-phone">Phone / WhatsApp Number (Optional)</label>
-                <input type="tel" id="home-phone" name="phone" placeholder="+91 95340 60356">
+                <label for="home-email">Email ID *</label>
+                <input type="email" id="home-email" name="email" placeholder="rohan@yourbusiness.com" autocomplete="email" required>
               </div>
               <div class="field">
-                <label for="home-url">Website Link (or "Local Shop / New") *</label>
-                <input type="text" id="home-url" name="website" placeholder="https://yourbusiness.com or Local Shop" required>
+                <label for="home-address">Address *</label>
+                <input type="text" id="home-address" name="address" placeholder="Shop / Village / City / District" autocomplete="street-address" required>
               </div>
             </div>
 
             <div class="field">
-              <label for="home-stage">Business Category</label>
-              <select id="home-stage" name="stage">
-                <option value="Local MSME / Manufacturer / Trader" selected>Local MSME / Manufacturer / Trader</option>
-                <option value="Small Business / Retail Shop / Service">Small Business / Retail Shop / Service</option>
-                <option value="Rural Economy / Agro / Dairy / Village Brand">Rural Economy / Agro / Dairy / Village Brand</option>
-                <option value="New Startup / Online Store">New Startup / Online Store</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label>Which Services Do You Need?</label>
-              <div class="checkbox-grid">
-                <label class="check-pill"><input type="checkbox" name="pillars" value="Digital Presence" checked> 01 Digital Presence</label>
-                <label class="check-pill"><input type="checkbox" name="pillars" value="Customers & Local Ads" checked> 02 Customers &amp; Local Ads</label>
-                <label class="check-pill"><input type="checkbox" name="pillars" value="Brand, Posters & Reels"> 03 Brand, Posters &amp; Reels</label>
-                <label class="check-pill"><input type="checkbox" name="pillars" value="WhatsApp, AI & Consulting"> 04 WhatsApp, AI &amp; Consulting</label>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="home-goal">What Is Your Main Goal?</label>
-              <textarea id="home-goal" name="goal" rows="3" placeholder="Example: I want Google Maps visibility in my city, festival offer posters, and WhatsApp auto-replies..."></textarea>
+              <label for="home-message">Message / Services *</label>
+              <textarea id="home-message" name="message" rows="3" placeholder="Write which services you need (Website, Google Maps, Posters &amp; Reels, Ads, WhatsApp / AI) and your message..." required></textarea>
             </div>
 
             <div class="form-error" role="alert"></div>
 
-            <button type="submit" class="btn btn--primary btn--full">Get My Free Checkup Report</button>
-            <p class="small-note" style="text-align: center;">100% Free. No spam. Clear advice in simple English.</p>
+            <button type="submit" class="btn btn--primary btn--full">Send Enquiry</button>
+            <p class="small-note" style="text-align: center;">100% Free consultation. No spam. Clear reply in simple English.</p>
           </form>
 
           <div class="form-success" aria-live="polite">

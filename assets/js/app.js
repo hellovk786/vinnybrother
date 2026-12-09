@@ -412,43 +412,44 @@ function normalizePillarKey(raw) {
 }
 
 function initAuditForms() {
-  // Pre-fill from query params on contact.html (?tier=...&pillar=...)
+  // Pre-fill Message / Services from query params (?tier=...&pillar=...)
   const params = new URLSearchParams(window.location.search);
   const preTier = params.get('tier');
   const prePillar = params.get('pillar');
 
-  if (preTier) {
-    const tierSelect = document.getElementById('contact-tier');
-    if (tierSelect) {
-      Array.from(tierSelect.options).forEach((opt) => {
-        if (opt.value.toLowerCase() === preTier.trim().toLowerCase()) {
-          tierSelect.value = opt.value;
+  if (preTier || prePillar) {
+    const pillarLabels = {
+      'digital presence': 'Digital Presence (Website, Google Maps & SEO)',
+      'customers & local ads': 'Customers & Local Ads (Meta/Google Ads & Leads)',
+      'brand, posters & reels': 'Brand, Posters & Reels (Logo, Posters & Video)',
+      'whatsapp, ai & consulting': 'WhatsApp, AI & Consulting (Automation & Growth)',
+    };
+    const parts = [];
+    if (preTier) {
+      parts.push(`Plan: ${preTier.trim()}`);
+    }
+    if (prePillar) {
+      const wholeKey = normalizePillarKey(prePillar);
+      const mapped = pillarLabels[wholeKey]
+        ? [pillarLabels[wholeKey]]
+        : prePillar
+            .split(/[,|;]/)
+            .map((item) => {
+              const k = normalizePillarKey(item);
+              return pillarLabels[k] || item.trim();
+            })
+            .filter(Boolean);
+      if (mapped.length) {
+        parts.push(`Services Needed: ${mapped.join(', ')}`);
+      }
+    }
+    if (parts.length) {
+      document.querySelectorAll('[data-audit-form] [name="message"]').forEach((field) => {
+        if (!field.value.trim()) {
+          field.value = parts.join(' | ');
         }
       });
     }
-  }
-
-  if (prePillar) {
-    const canonicalPillars = [
-      'digital presence',
-      'customers & local ads',
-      'brand, posters & reels',
-      'whatsapp, ai & consulting',
-    ];
-    const wholeKey = normalizePillarKey(prePillar);
-    const requestedPillars = canonicalPillars.includes(wholeKey)
-      ? [wholeKey]
-      : prePillar
-          .split(/[,|;]/)
-          .map((item) => normalizePillarKey(item))
-          .filter(Boolean);
-
-    document.querySelectorAll('input[name="pillars"]').forEach((box) => {
-      const boxKey = normalizePillarKey(box.value);
-      if (requestedPillars.includes(boxKey)) {
-        box.checked = true;
-      }
-    });
   }
 
   document.querySelectorAll('[data-audit-form]').forEach((form) => {
@@ -476,47 +477,45 @@ function initAuditForms() {
       });
 
       const nameEl = form.querySelector('[name="name"]');
-      const emailEl = form.querySelector('[name="email"]');
-      const websiteEl = form.querySelector('[name="website"]');
       const phoneEl = form.querySelector('[name="phone"]');
+      const emailEl = form.querySelector('[name="email"]');
+      const addressEl = form.querySelector('[name="address"]');
+      const messageEl = form.querySelector('[name="message"]');
 
       const data = new FormData(form);
       const name = String(data.get('name') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const website = String(data.get('website') || '').trim();
       const phone = String(data.get('phone') || '').trim();
-      const company = String(data.get('company') || '').trim();
-      const tier = String(data.get('tier') || '').trim();
-      const stage = String(data.get('stage') || '').trim();
-      const goal = String(data.get('goal') || '').trim();
-      const pillars = data.getAll('pillars').map((p) => String(p).trim()).filter(Boolean);
+      const email = String(data.get('email') || '').trim();
+      const address = String(data.get('address') || '').trim();
+      const message = String(data.get('message') || '').trim();
 
       const invalidFields = [];
       let errorMsg = '';
 
-      if (!name) {
-        if (nameEl) invalidFields.push(nameEl);
-      }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (emailEl) invalidFields.push(emailEl);
-      }
-      if (!website) {
-        if (websiteEl) invalidFields.push(websiteEl);
-      }
-      if (phone) {
-        const digitCount = phone.replace(/\D/g, '').length;
-        const formatValid = /^[+\d\s()-]{7,20}$/.test(phone);
-        if (digitCount < 7 || !formatValid) {
-          if (phoneEl) invalidFields.push(phoneEl);
-        }
-      }
+      if (!name && nameEl) invalidFields.push(nameEl);
 
-      if (!name || !website) {
-        errorMsg = 'Please enter your name, email address, and website link (or write "New Business").';
-      } else if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errorMsg = 'Please enter a valid email address (for example, name@yourbusiness.com).';
-      } else if (phoneEl && invalidFields.includes(phoneEl)) {
-        errorMsg = 'Please enter a valid phone or WhatsApp number with at least 7 digits.';
+      const phoneDigits = phone.replace(/\D/g, '').length;
+      const phoneValid = Boolean(phone) && phoneDigits >= 10 && phoneDigits <= 15 && /^[+\d\s()-]{10,20}$/.test(phone);
+      if (!phoneValid && phoneEl) invalidFields.push(phoneEl);
+
+      const emailValid = Boolean(email) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailValid && emailEl) invalidFields.push(emailEl);
+
+      if (!address && addressEl) invalidFields.push(addressEl);
+      if (!message && messageEl) invalidFields.push(messageEl);
+
+      if (invalidFields.length > 1) {
+        errorMsg = 'Please fill in your Name, Mobile Number, Email ID, Address, and Message / Services.';
+      } else if (!name) {
+        errorMsg = 'Please enter your Name.';
+      } else if (!phoneValid) {
+        errorMsg = 'Please enter a valid 10-digit Mobile Number (for example, +91 95340 60356).';
+      } else if (!emailValid) {
+        errorMsg = 'Please enter a valid Email ID (for example, name@yourbusiness.com).';
+      } else if (!address) {
+        errorMsg = 'Please enter your Address (Shop, Village, City, or District).';
+      } else if (!message) {
+        errorMsg = 'Please write which services you need and your message.';
       }
 
       if (invalidFields.length || errorMsg) {
@@ -531,11 +530,10 @@ function initAuditForms() {
       const originalLabel = submitBtn ? submitBtn.textContent : '';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting Request...';
+        submitBtn.textContent = 'Submitting Enquiry...';
       }
 
       const refCode = `VB-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
-      const pillarText = pillars.length ? pillars.join(', ') : 'All 4 Digital Services';
 
       try {
         let savedToSheet = false;
@@ -546,12 +544,8 @@ function initAuditForms() {
             name,
             phone,
             email,
-            company,
-            website,
-            stage,
-            tier,
-            pillars: pillarText,
-            goal,
+            address,
+            message,
             sourcePage: window.location.pathname || '/index.html',
           });
 
@@ -593,26 +587,22 @@ function initAuditForms() {
 
           if (summaryEl) {
             summaryEl.textContent = savedToSheet
-              ? `Thank you, ${name}. Your enquiry for "${website}" (${pillarText}) has been saved to our Google Sheet under Reference ${refCode}.`
-              : `Thank you, ${name}. Your free checkup request for "${website}" (${pillarText}) is ready under Reference ${refCode}.`;
+              ? `Thank you, ${name}. Your enquiry has been saved to our Google Sheet under Reference ${refCode}.`
+              : `Thank you, ${name}. Your enquiry is ready under Reference ${refCode}. Click below to send directly on WhatsApp or Email.`;
           }
           if (refEl) {
             refEl.textContent = refCode;
           }
 
           const messageLines = [
-            `Hello Vinny Brother! I just requested a Free Growth Checkup.`,
+            `Hello Vinny Brother! I submitted an enquiry on your website.`,
             `Ref ID: ${refCode}`,
             `Name: ${name}`,
-            `Email: ${email}`,
-            phone ? `Phone/WhatsApp: ${phone}` : '',
-            company ? `Business: ${company}` : '',
-            `Website: ${website}`,
-            stage ? `Business Type: ${stage}` : '',
-            tier ? `Selected Plan: ${tier}` : '',
-            `Services Needed: ${pillarText}`,
-            goal ? `Goal: ${goal}` : '',
-          ].filter(Boolean);
+            `Mobile Number: ${phone}`,
+            `Email ID: ${email}`,
+            `Address: ${address}`,
+            `Message / Services: ${message}`,
+          ];
 
           const encodedBody = encodeURIComponent(messageLines.join('\n'));
 
@@ -620,7 +610,7 @@ function initAuditForms() {
             waHandoffEl.setAttribute('href', `https://wa.me/${VB_WHATSAPP_NUMBER}?text=${encodedBody}`);
           }
           if (emailHandoffEl) {
-            const subject = encodeURIComponent(`Free Growth Checkup Request [${refCode}] — ${name}`);
+            const subject = encodeURIComponent(`Business Enquiry [${refCode}] — ${name}`);
             emailHandoffEl.setAttribute('href', `mailto:${VB_EMAIL}?subject=${subject}&body=${encodedBody}`);
           }
 

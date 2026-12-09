@@ -227,71 +227,34 @@
           <form class="audit-form" data-audit-form novalidate>
             <div class="form-row-2">
               <div class="field">
-                <label for="contact-name">Your Name *</label>
-                <input type="text" id="contact-name" name="name" placeholder="Rohan Verma" required>
+                <label for="contact-name">Name *</label>
+                <input type="text" id="contact-name" name="name" placeholder="Rohan Verma" autocomplete="name" required>
               </div>
               <div class="field">
-                <label for="contact-email">Email Address *</label>
-                <input type="email" id="contact-email" name="email" placeholder="rohan@yourbusiness.com" required>
+                <label for="contact-phone">Mobile Number *</label>
+                <input type="tel" id="contact-phone" name="phone" placeholder="+91 95340 60356" autocomplete="tel" required>
               </div>
             </div>
 
             <div class="form-row-2">
               <div class="field">
-                <label for="contact-phone">Phone / WhatsApp Number</label>
-                <input type="tel" id="contact-phone" name="phone" placeholder="+91 95340 60356">
+                <label for="contact-email">Email ID *</label>
+                <input type="email" id="contact-email" name="email" placeholder="rohan@yourbusiness.com" autocomplete="email" required>
               </div>
               <div class="field">
-                <label for="contact-company">Business / Shop / MSME Name</label>
-                <input type="text" id="contact-company" name="company" placeholder="Verma Traders / Agro Store">
+                <label for="contact-address">Address *</label>
+                <input type="text" id="contact-address" name="address" placeholder="Shop / Village / City / District" autocomplete="street-address" required>
               </div>
             </div>
 
             <div class="field">
-              <label for="contact-url">Website Link (or "Local Shop / New") *</label>
-              <input type="text" id="contact-url" name="website" placeholder="https://yourbusiness.com or Local Shop" required>
-            </div>
-
-            <div class="form-row-2">
-              <div class="field">
-                <label for="contact-tier">Select Plan (INR)</label>
-                <select id="contact-tier" name="tier">
-                  <option value="Not sure yet — help me choose">Not sure yet — help me choose</option>
-                  <option value="Gram & Local MSME Plan">Gram &amp; Local MSME Plan (₹7,500/mo)</option>
-                  <option value="Small Business Growth Plan">Small Business Growth Plan (₹18,000/mo)</option>
-                  <option value="Startup & Scale Partner">Startup &amp; Scale Partner (₹35,000/mo)</option>
-                  <option value="One-Time / Custom Project">One-Time Starter Kit / Custom (from ₹4,999)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="contact-stage">Business Category</label>
-                <select id="contact-stage" name="stage">
-                  <option value="Local MSME / Manufacturer / Trader" selected>Local MSME / Manufacturer / Trader</option>
-                  <option value="Small Business / Retail Shop / Service">Small Business / Retail Shop / Service</option>
-                  <option value="Rural Economy / Agro / Dairy / Village Brand">Rural Economy / Agro / Dairy / Village Brand</option>
-                  <option value="New Startup / Online Store">New Startup / Online Store</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label>Services You Are Interested In</label>
-              <div class="checkbox-grid">
-                <label class="check-pill"><input type="checkbox" name="pillars" value="Digital Presence"> 01 Digital Presence</label>
-                <label class="check-pill"><input type="checkbox" name="pillars" value="Customers & Local Ads"> 02 Customers &amp; Local Ads</label>
-                <label class="check-pill"><input type="checkbox" name="pillars" value="Brand, Posters & Reels"> 03 Brand, Posters &amp; Reels</label>
-                <label class="check-pill"><input type="checkbox" name="pillars" value="WhatsApp, AI & Consulting"> 04 WhatsApp, AI &amp; Consulting</label>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="contact-goal">Tell Us About Your Business &amp; Goals</label>
-              <textarea id="contact-goal" name="goal" rows="4" placeholder="Example: We run a local business and want Google Maps ranking, WhatsApp auto-replies, offer posters, and more calls..."></textarea>
+              <label for="contact-message">Message / Services *</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Write which services you need (Website, Google Maps, Posters &amp; Reels, Ads, WhatsApp / AI) and your message..." required></textarea>
             </div>
 
             <div class="form-error" role="alert"></div>
 
-            <button type="submit" class="btn btn--primary btn--full">Send Free Checkup Request</button>
+            <button type="submit" class="btn btn--primary btn--full">Send Enquiry</button>
             <p class="small-note" style="text-align: center;">100% Free &amp; confidential. Zero spam.</p>
           </form>
 
