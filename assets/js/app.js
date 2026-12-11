@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroCarousel();
   initScrollReveal();
   initFaqAccordions();
+  initDealSection();
   initPricingToggle();
   initRoiEstimator();
   initCaseFilters();
@@ -258,9 +259,57 @@ function initFaqAccordions() {
   });
 }
 
+function initDealSection() {
+  const countdownEl = document.querySelector('[data-deal-countdown]');
+  if (countdownEl) {
+    const daysEl = countdownEl.querySelector('[data-cd-days]');
+    const hoursEl = countdownEl.querySelector('[data-cd-hours]');
+    const minsEl = countdownEl.querySelector('[data-cd-mins]');
+    const secsEl = countdownEl.querySelector('[data-cd-secs]');
+    const deadlineMs = new Date('2026-12-31T23:59:59+05:30').getTime();
+
+    const updateTimer = () => {
+      const diff = Math.max(0, deadlineMs - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+      if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
+      if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
+    };
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  }
+
+  document.querySelectorAll('[data-deal-book]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const homeMessageEl = document.getElementById('home-message');
+      const dealNote = btn.getAttribute('data-deal-book');
+      if (!homeMessageEl || !dealNote) return;
+
+      e.preventDefault();
+      homeMessageEl.value = dealNote;
+      homeMessageEl.removeAttribute('aria-invalid');
+      const targetSection = document.getElementById('free-audit');
+      if (targetSection) {
+        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const homeNameEl = document.getElementById('home-name');
+      if (homeNameEl) {
+        setTimeout(() => homeNameEl.focus({ preventScroll: true }), 400);
+      }
+    });
+  });
+}
+
 function initPricingToggle() {
   const buttons = document.querySelectorAll('.billing-btn');
   const prices = document.querySelectorAll('.tier-price');
+  const halfTags = document.querySelectorAll('[data-half-monthly]');
   if (!buttons.length || !prices.length) return;
 
   buttons.forEach((btn) => {
@@ -278,6 +327,13 @@ function initPricingToggle() {
         const value = mode === 'quarterly' ? priceEl.dataset.quarterly : priceEl.dataset.monthly;
         const suffix = mode === 'quarterly' ? '/ mo (3-month plan)' : '/ mo';
         priceEl.innerHTML = `${value} <span>${suffix}</span>`;
+      });
+
+      halfTags.forEach((tagEl) => {
+        const halfText = mode === 'quarterly' ? tagEl.dataset.halfQuarterly : tagEl.dataset.halfMonthly;
+        if (halfText) {
+          tagEl.textContent = halfText;
+        }
       });
     });
   });
