@@ -725,6 +725,7 @@ p {
   font-weight: 600;
   color: #93c5fd;
   width: fit-content;
+  max-width: 100%;
   box-shadow: 0 4px 18px rgba(5, 60, 224, 0.25);
 }
 
@@ -732,6 +733,7 @@ p {
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  flex-shrink: 0;
   background-color: #22c55e;
   box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
   animation: livePulse 2s infinite;
@@ -785,33 +787,62 @@ p {
 }
 
 @media (max-width: 767px) {
+  .section {
+    padding-block: 52px;
+  }
+  .section--compact {
+    padding-block: 40px;
+  }
+  .section-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    gap: 14px;
+  }
   .hero {
-    padding-block: 24px 40px;
+    padding-block: 20px 36px;
   }
   .breadcrumbs {
     margin-bottom: 12px;
   }
   .hero-grid {
-    gap: 32px;
+    gap: 28px;
   }
   .hero-copy {
-    gap: 14px;
+    gap: 12px;
+  }
+  .live-pill {
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 11px;
+    line-height: 1.4;
   }
   .hero h1 {
     font-size: clamp(1.65rem, 6.8vw, 2.15rem);
     line-height: 1.12;
   }
   .hero .lead {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     line-height: 1.55;
   }
   .hero .btn-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
   .hero .btn-group .btn {
     min-height: 44px;
-    padding: 10px 14px;
-    font-size: 0.875rem;
+    width: 100%;
+    padding: 10px 10px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+  .hero .btn-group .btn:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+  .hero-trust-row {
+    gap: 8px 16px;
+    padding-top: 4px;
+    font-size: 11.5px;
   }
 }
 
@@ -1127,7 +1158,7 @@ p {
 
 .work-meta-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
@@ -1188,7 +1219,7 @@ p {
 
 .panel-pillars-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
   padding: 14px 20px;
   border-top: 1px solid var(--border);
@@ -1275,14 +1306,14 @@ p {
 /* Metric Bar */
 .metric-strip {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-bottom: 1px solid var(--border);
   background: var(--bg-subtle);
 }
 
 @media (min-width: 768px) {
   .metric-strip {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1294,9 +1325,26 @@ p {
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 767px) {
+  .metric-strip-item:nth-child(even) {
+    border-right: none;
+  }
+  .metric-strip-item:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+}
+
 @media (max-width: 599px) {
   .metric-strip-item {
-    padding: 20px 16px;
+    padding: 18px 14px;
+  }
+  .work-stat-pill {
+    padding: 14px 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .work-stat-num {
+    font-size: clamp(1.1rem, 4.5vw, 1.55rem);
   }
 }
 
@@ -1535,6 +1583,64 @@ p {
   border-bottom: none;
 }
 
+@media (max-width: 767px) {
+  .matrix-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .matrix-table,
+  .matrix-table tbody,
+  .matrix-table tr,
+  .matrix-table td {
+    display: block;
+    width: 100%;
+  }
+  .matrix-table tr {
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .matrix-table tr:last-child {
+    border-bottom: none;
+  }
+  .matrix-table td {
+    padding: 0;
+    border-bottom: none;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .matrix-table td:first-child {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+  .matrix-table td:nth-child(2)::before {
+    content: 'WHAT HAPPENS TODAY';
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .matrix-table td:nth-child(3)::before {
+    content: 'VINNY BROTHER SOLUTION';
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+}
+
 /* Interactive ROI Estimator */
 .estimator-box {
   display: grid;
@@ -1585,13 +1691,31 @@ p {
 .range-header {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px 14px;
   font-size: 0.92rem;
   font-weight: 600;
+}
+
+.range-header label {
+  min-width: 0;
+  flex: 1;
 }
 
 .range-val {
   font-family: var(--font-mono);
   color: var(--accent);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .range-header {
+    font-size: 0.875rem;
+  }
+  .estimator-outputs .btn {
+    width: 100%;
+  }
 }
 
 input[type="range"] {
@@ -1630,16 +1754,22 @@ input[type="range"] {
   transition: background-color var(--transition), color var(--transition);
 }
 
-@media (max-width: 399px) {
+@media (max-width: 599px) {
   .billing-toggle {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
   .billing-btn {
-    padding: 8px 10px;
-    font-size: 0.82rem;
+    padding: 8px 6px;
+    font-size: 0.78rem;
     text-align: center;
+  }
+}
+
+@media (max-width: 349px) {
+  .billing-toggle {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1698,6 +1828,24 @@ input[type="range"] {
   text-transform: uppercase;
   cursor: pointer;
   transition: all var(--transition);
+}
+
+@media (max-width: 599px) {
+  .filter-bar {
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .filter-btn {
+    padding: 8px 11px;
+    font-size: 11px;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .faq-trigger {
+    padding: 16px 0;
+    font-size: 0.98rem;
+    gap: 14px;
+  }
 }
 
 .filter-btn.is-active,
@@ -1826,15 +1974,18 @@ input[type="range"] {
   .audit-form,
   .estimator-inputs,
   .estimator-outputs {
-    padding: 20px;
+    padding: 18px 16px;
   }
   .swiss-card {
-    padding: 24px 20px;
+    padding: 20px 16px;
+    gap: 12px;
   }
-  .matrix-table th,
-  .matrix-table td {
-    padding: 14px 12px;
-    font-size: 0.875rem;
+  .site-footer {
+    padding-block: 48px 92px;
+  }
+  .footer-grid {
+    gap: 28px;
+    padding-bottom: 32px;
   }
 }
 
