@@ -1,16 +1,16 @@
 {
-  "name": "Vinny Brother — Your Business's Digital Partner",
+  "name": "Vinny Brother — Bihar's Digital Growth Partner",
   "short_name": "Vinny Brother",
-  "description": "You Handle Your Business — We Handle Your Digital Growth. Online Presence, Brand Identity, Customers & Sales, and Easy Business Operations.",
+  "description": "Bihar ke Local Businesses ke liye Digital Growth System — Website, Google Maps, Posters & WhatsApp Automation in Bihar Sharif, Nalanda & across Bihar.",
   "start_url": "/index.html",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#053CE0",
   "icons": [
     {
-      "src": "assets/img/vb-logo.jpg",
-      "sizes": "1024x1024",
-      "type": "image/jpeg"
+      "src": "assets/img/vb-logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
     }
   ]
 }

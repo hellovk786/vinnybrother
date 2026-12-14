@@ -19,10 +19,8 @@ const HEADERS = [
   'Ref ID',
   'Submitted At (IST)',
   'Name',
-  'Mobile Number',
-  'Email ID',
-  'Address',
-  'Message / Services',
+  'WhatsApp Number',
+  'Business Type',
   'Source Page',
   'Status',
 ];
@@ -51,9 +49,7 @@ function doPost(e) {
       nowIst,
       payload.name || '',
       payload.phone || '',
-      payload.email || '',
-      payload.address || '',
-      payload.message || payload.goal || '',
+      payload.businessType || payload.message || '',
       payload.sourcePage || '',
       'New Lead',
     ];

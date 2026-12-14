@@ -39,10 +39,10 @@
   --error: #b42318;
   --error-bg: #fef3f2;
 
-  /* Typography */
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Typography - Native zero-lookup font stack for instant layout on budget 4G Android & Windows */
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: Consolas, 'Courier New', monospace;
 
   /* Layout & Modern Tech Depth */
   --container: 1240px;
@@ -138,6 +138,13 @@ button, input, select, textarea {
 .section {
   padding-block: 88px;
   border-bottom: 1px solid var(--border);
+}
+
+/* Skip off-screen style/layout on budget 4G mobile devices until scrolled near */
+main > section:nth-of-type(n+2),
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
 }
 
 .section--subtle {
@@ -672,16 +679,14 @@ p {
 .hero {
   position: relative;
   overflow: hidden;
+  contain: layout style paint;
   padding-block: 68px 80px;
   border-bottom: 1px solid rgba(96, 165, 250, 0.25);
   background-color: #060b1e;
   color: #ffffff;
   background-image:
-    radial-gradient(circle at 82% 18%, rgba(5, 60, 224, 0.45), transparent 46%),
-    radial-gradient(circle at 14% 84%, rgba(255, 138, 0, 0.28), transparent 44%),
-    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16), transparent 55%),
-    radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+    radial-gradient(circle at 82% 18%, rgba(5, 60, 224, 0.42), transparent 46%),
+    radial-gradient(circle at 14% 84%, rgba(255, 138, 0, 0.24), transparent 44%);
 }
 
 .hero .breadcrumbs {
@@ -735,8 +740,8 @@ p {
   border-radius: 50%;
   flex-shrink: 0;
   background-color: #22c55e;
-  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-  animation: livePulse 2s infinite;
+  will-change: transform, opacity;
+  animation: livePulse 2s ease-in-out infinite;
 }
 
 .text-gradient {
@@ -747,29 +752,15 @@ p {
 }
 
 @keyframes livePulse {
-  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
-  70% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.72; }
 }
 
-@keyframes heroFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-copy {
-  animation: heroFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
+/* Paint Hero immediately with zero opacity delay so mobile LCP stays fast over 4G */
+.hero-copy,
 .hero .swiss-panel,
 .hero .vb-carousel {
-  animation: heroFadeUp 620ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 1;
 }
 
 .hero-grid {
@@ -831,10 +822,13 @@ p {
   }
   .hero .btn-group .btn {
     min-height: 44px;
+    height: 100%;
     width: 100%;
-    padding: 10px 10px;
-    font-size: 0.84rem;
-    white-space: nowrap;
+    padding: 10px 8px;
+    font-size: 0.82rem;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
   }
   .hero .btn-group .btn:nth-child(3):last-child {
     grid-column: 1 / -1;
@@ -876,11 +870,12 @@ p {
 /* Vibrant Animated Hero Image Carousel */
 .vb-carousel {
   position: relative;
+  contain: layout style paint;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(96, 165, 250, 0.45);
   background: #0a1433;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 40px rgba(5, 60, 224, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
   min-width: 0;
 }
 
@@ -1008,9 +1003,15 @@ p {
 
 .vb-carousel-progress {
   height: 100%;
-  width: 0%;
+  width: 100%;
   background: linear-gradient(90deg, #38bdf8, #ff8a00);
-  transition: width 150ms linear;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.vb-carousel-progress.is-running {
+  transform: scaleX(1);
+  transition: transform 4.5s linear;
 }
 
 .vb-carousel-dots {
@@ -1033,7 +1034,7 @@ p {
   font-weight: 600;
   cursor: pointer;
   text-align: center;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1374,6 +1375,7 @@ p {
 /* Animated Platform Connections Marquee */
 .tech-marquee {
   overflow: hidden;
+  contain: layout paint;
   border-bottom: 1px solid var(--border);
   background: var(--bg-ink);
   color: var(--text-inverse);
@@ -1385,6 +1387,7 @@ p {
   align-items: center;
   gap: 28px;
   width: max-content;
+  will-change: transform;
   animation: marqueeScroll 28s linear infinite;
 }
 
@@ -1827,7 +1830,7 @@ input[type="range"] {
   font-size: 12px;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 @media (max-width: 599px) {
@@ -2190,12 +2193,13 @@ input[type="range"] {
   color: var(--text-inverse-muted);
 }
 
-/* Floating Quick-Action Buttons */
+/* Floating Quick-Action Buttons / Mobile Sticky WhatsApp Conversion Bar
+   Added sticky WhatsApp CTA at bottom of screen for high mobile conversion */
 .floating-actions {
   position: fixed;
   right: 16px;
   bottom: 16px;
-  z-index: 90;
+  z-index: 95;
   display: flex;
   gap: 10px;
   align-items: center;
@@ -2231,28 +2235,56 @@ input[type="range"] {
 }
 
 .floating-btn--wa {
-  background-color: var(--whatsapp);
-  color: var(--text-inverse);
-  animation: waFloatPulse 2.8s infinite;
+  background-color: #15803d;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .floating-btn--wa:hover {
-  background-color: var(--whatsapp-hover);
+  background-color: #166534;
 }
 
-@keyframes waFloatPulse {
-  0% { box-shadow: 0 8px 24px rgba(14, 22, 40, 0.22), 0 0 0 0 rgba(21, 128, 61, 0.45); }
-  70% { box-shadow: 0 8px 24px rgba(14, 22, 40, 0.22), 0 0 0 10px rgba(21, 128, 61, 0); }
-  100% { box-shadow: 0 8px 24px rgba(14, 22, 40, 0.22), 0 0 0 0 rgba(21, 128, 61, 0); }
-}
-
-@media (max-width: 380px) {
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 68px;
+  }
   .floating-actions {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 100%;
+    padding: 8px 12px;
+    background: rgba(9, 17, 36, 0.96);
+    border-top: 2px solid #22c55e;
+    box-shadow: 0 -8px 24px rgba(5, 12, 30, 0.28);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 8px;
   }
   .floating-btn {
-    padding: 10px 14px;
-    font-size: 0.84rem;
+    border-radius: 10px;
+    min-height: 46px;
+    box-shadow: none;
+  }
+  .floating-btn--call {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+  .floating-btn--wa {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+    background-color: #15803d;
+  }
+}
+
+@media (max-width: 359px) {
+  .floating-btn--wa {
+    font-size: 0.76rem;
+    padding: 8px 8px;
   }
 }
 
@@ -2367,11 +2399,10 @@ input[type="range"] {
 }
 
 .deal-timer-card {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(9, 17, 36, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-md);
   padding: 22px;
-  backdrop-filter: blur(8px);
 }
 
 .deal-timer-label {
@@ -2583,6 +2614,7 @@ input[type="range"] {
 
   .deal-timer-card {
     padding: 14px 12px;
+    contain: layout style;
   }
 
   .deal-timer-label {
@@ -2592,6 +2624,7 @@ input[type="range"] {
 
   .deal-countdown {
     gap: 8px;
+    contain: layout style;
   }
 
   .deal-cd-box {
@@ -2661,6 +2694,106 @@ input[type="range"] {
   .deal-cta-bar .contact-quick-actions {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ==========================================================================
+   Bihar Local Proof, Founder Trust Card, Kya Milega Pricing & Google Map Embed
+   ========================================================================== */
+.trust-star {
+  color: #fbbf24;
+  font-weight: 800;
+}
+
+.pricing-urgency-banner {
+  margin-bottom: 24px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #fff4e5 0%, #ffe6c7 100%);
+  border: 1.5px solid #f58a00;
+  color: #7c2d12;
+  font-weight: 700;
+  font-size: 0.94rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kya-milega-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.client-proof-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.client-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-border);
+  flex-shrink: 0;
+  background: var(--bg-subtle);
+}
+
+.client-stars {
+  color: #d97706;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.founder-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 560px) {
+  .founder-card {
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+.founder-photo {
+  width: 116px;
+  height: 116px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--accent-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-embed-wrap {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-embed-frame {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 0;
 }
 
 /* Scroll-Reveal Animations (progressive enhancement when html.js-anim is set) */

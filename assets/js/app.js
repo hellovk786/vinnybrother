@@ -15,16 +15,25 @@ const VB_WHATSAPP_NUMBER = '919534060356';
 const VB_EMAIL = 'hello@vinnybrother.com';
 
 document.addEventListener('DOMContentLoaded', () => {
-  initFooterYear();
   initNavigation();
   initHeroCarousel();
-  initScrollReveal();
-  initFaqAccordions();
-  initDealSection();
-  initPricingToggle();
-  initRoiEstimator();
-  initCaseFilters();
-  initAuditForms();
+
+  let widgetsReady = false;
+  const initInteractiveWidgets = () => {
+    if (widgetsReady) return;
+    widgetsReady = true;
+    initAuditForms();
+    initPricingToggle();
+    initFaqAccordions();
+    initCaseFilters();
+    initRoiEstimator();
+    initDealSection();
+  };
+
+  window.addEventListener('scroll', initInteractiveWidgets, { once: true, passive: true });
+  window.addEventListener('pointerdown', initInteractiveWidgets, { once: true, passive: true });
+  window.addEventListener('focusin', initInteractiveWidgets, { once: true, passive: true });
+  window.setTimeout(initInteractiveWidgets, 3600);
 });
 
 function initHeroCarousel() {
@@ -45,7 +54,18 @@ function initHeroCarousel() {
   let paused = false;
   let timer = null;
 
+  const hydrateSlides = () => {
+    slides.forEach((slide) => {
+      const img = slide.querySelector('img[data-src]');
+      if (img) {
+        img.setAttribute('src', img.getAttribute('data-src'));
+        img.removeAttribute('data-src');
+      }
+    });
+  };
+
   const showSlide = (idx) => {
+    hydrateSlides();
     current = (idx + slides.length) % slides.length;
     elapsed = 0;
     slides.forEach((slide, i) => {
@@ -59,7 +79,12 @@ function initHeroCarousel() {
       dot.setAttribute('aria-selected', String(active));
     });
     if (progressBar) {
-      progressBar.style.width = '0%';
+      progressBar.classList.remove('is-running');
+      if (!reducedMotion) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => progressBar.classList.add('is-running'));
+        });
+      }
     }
   };
 
@@ -106,38 +131,29 @@ function initHeroCarousel() {
     paused = false;
   });
 
-  showSlide(0);
-
   if (!reducedMotion && slides.length > 1) {
-    timer = window.setInterval(() => {
-      if (paused) return;
-      elapsed += 100;
+    // Hydrate secondary slide images cleanly and start auto-play timer once ready
+    window.setTimeout(() => {
+      hydrateSlides();
       if (progressBar) {
-        progressBar.style.width = `${Math.min(100, (elapsed / duration) * 100)}%`;
+        progressBar.classList.add('is-running');
       }
-      if (elapsed >= duration) {
-        showSlide(current + 1);
-      }
-    }, 100);
+      timer = window.setInterval(() => {
+        if (!paused) {
+          showSlide(current + 1);
+        }
+      }, duration);
+    }, 600);
   }
 }
 
+// Lightweight IntersectionObserver reveal without synchronous getBoundingClientRect() layout thrash on load
 function initScrollReveal() {
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const targets = document.querySelectorAll(
     '.section-header, .swiss-card, .matrix-table-wrap, .estimator-box, .faq-item, .audit-form, .work-summary-bar'
   );
   if (!targets.length || reduced || !('IntersectionObserver' in window)) return;
-
-  document.documentElement.classList.add('js-anim');
-
-  // Stagger sibling cards inside grids
-  document.querySelectorAll('.swiss-grid, .faq-list').forEach((container) => {
-    const children = container.querySelectorAll('.swiss-card, .faq-item');
-    children.forEach((el, idx) => {
-      el.style.setProperty('--reveal-delay', `${Math.min(idx, 4) * 70}ms`);
-    });
-  });
 
   const observer = new IntersectionObserver(
     (entries, obs) => {
@@ -148,34 +164,18 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
+    { threshold: 0.01, rootMargin: '0px 0px 100px 0px' }
   );
 
-  const revealIfPassed = () => {
-    const vh = window.innerHeight || 800;
-    targets.forEach((el) => {
-      if (el.classList.contains('is-visible')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= vh + 40) {
-        el.classList.add('is-visible');
-        observer.unobserve(el);
-      }
-    });
-  };
-
-  targets.forEach((el) => {
-    el.classList.add('reveal');
-    observer.observe(el);
-  });
-
-  revealIfPassed();
-  window.addEventListener('scroll', revealIfPassed, { passive: true });
+  targets.forEach((el) => observer.observe(el));
 }
 
 function initFooterYear() {
   const year = String(new Date().getFullYear());
   document.querySelectorAll('[data-year]').forEach((el) => {
-    el.textContent = year;
+    if (el.textContent !== year) {
+      el.textContent = year;
+    }
   });
 }
 
@@ -281,23 +281,46 @@ function initDealSection() {
       if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
     };
 
-    updateTimer();
-    setInterval(updateTimer, 1000);
+    let timerId = null;
+    const startDealTick = () => {
+      updateTimer();
+      if (!timerId) {
+        timerId = window.setInterval(updateTimer, 1000);
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      // Tick the 1s countdown only while the deal card is near/in viewport to save battery & CPU
+      const io = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.some((entry) => entry.isIntersecting);
+          if (visible && !timerId) {
+            startDealTick();
+          } else if (!visible && timerId) {
+            window.clearInterval(timerId);
+            timerId = null;
+          }
+        },
+        { rootMargin: '120px 0px' }
+      );
+      io.observe(countdownEl);
+    } else {
+      startDealTick();
+    }
   }
 
+  // Updates optional context note and focuses Name field when user selects a Year-End Deal card
   document.querySelectorAll('[data-deal-book]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
-      const homeMessageEl = document.getElementById('home-message');
+      const targetSection = document.getElementById('free-audit');
       const dealNote = btn.getAttribute('data-deal-book');
-      if (!homeMessageEl || !dealNote) return;
+      if (!targetSection || !dealNote) return;
 
       e.preventDefault();
-      homeMessageEl.value = dealNote;
-      homeMessageEl.removeAttribute('aria-invalid');
-      const targetSection = document.getElementById('free-audit');
-      if (targetSection) {
-        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      targetSection.querySelectorAll('[data-audit-context]').forEach((el) => {
+        el.textContent = dealNote;
+        el.hidden = false;
+      });
+      targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       const homeNameEl = document.getElementById('home-name');
       if (homeNameEl) {
         setTimeout(() => homeNameEl.focus({ preventScroll: true }), 400);
@@ -313,7 +336,10 @@ function initPricingToggle() {
   if (!buttons.length || !prices.length) return;
 
   buttons.forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(btn.classList.contains('is-active')));
+    const isCurrentActive = btn.classList.contains('is-active');
+    if (btn.getAttribute('aria-pressed') !== String(isCurrentActive)) {
+      btn.setAttribute('aria-pressed', String(isCurrentActive));
+    }
 
     btn.addEventListener('click', () => {
       const mode = btn.dataset.billing;
@@ -381,7 +407,6 @@ function initRoiEstimator() {
   [trafficInput, cvrInput, dealInput].forEach((input) => {
     input.addEventListener('input', update);
   });
-  update();
 }
 
 function initCaseFilters() {
@@ -467,45 +492,19 @@ function normalizePillarKey(raw) {
   return map[cleaned] || cleaned;
 }
 
+// Handles 3-field conversion form (Name, WhatsApp Number, Business Type) with Google Sheet + WhatsApp handoff
 function initAuditForms() {
-  // Pre-fill Message / Services from query params (?tier=...&pillar=...)
   const params = new URLSearchParams(window.location.search);
   const preTier = params.get('tier');
   const prePillar = params.get('pillar');
 
+  // If linked with ?tier= or ?pillar=, match Business Type or show selected offer note
   if (preTier || prePillar) {
-    const pillarLabels = {
-      'digital presence': 'Digital Presence (Website, Google Maps & SEO)',
-      'customers & local ads': 'Customers & Local Ads (Meta/Google Ads & Leads)',
-      'brand, posters & reels': 'Brand, Posters & Reels (Logo, Posters & Video)',
-      'whatsapp, ai & consulting': 'WhatsApp, AI & Consulting (Automation & Growth)',
-    };
-    const parts = [];
-    if (preTier) {
-      parts.push(`Plan: ${preTier.trim()}`);
-    }
-    if (prePillar) {
-      const wholeKey = normalizePillarKey(prePillar);
-      const mapped = pillarLabels[wholeKey]
-        ? [pillarLabels[wholeKey]]
-        : prePillar
-            .split(/[,|;]/)
-            .map((item) => {
-              const k = normalizePillarKey(item);
-              return pillarLabels[k] || item.trim();
-            })
-            .filter(Boolean);
-      if (mapped.length) {
-        parts.push(`Services Needed: ${mapped.join(', ')}`);
-      }
-    }
-    if (parts.length) {
-      document.querySelectorAll('[data-audit-form] [name="message"]').forEach((field) => {
-        if (!field.value.trim()) {
-          field.value = parts.join(' | ');
-        }
-      });
-    }
+    const contextNote = [preTier, prePillar].filter(Boolean).join(' — ');
+    document.querySelectorAll('[data-audit-context]').forEach((el) => {
+      el.textContent = `Selected Package / Service: ${contextNote}`;
+      el.hidden = false;
+    });
   }
 
   document.querySelectorAll('[data-audit-form]').forEach((form) => {
@@ -517,6 +516,9 @@ function initAuditForms() {
     // Clear invalid state when the user edits any input
     form.querySelectorAll('input, select, textarea').forEach((field) => {
       field.addEventListener('input', () => {
+        field.removeAttribute('aria-invalid');
+      });
+      field.addEventListener('change', () => {
         field.removeAttribute('aria-invalid');
       });
     });
@@ -534,16 +536,12 @@ function initAuditForms() {
 
       const nameEl = form.querySelector('[name="name"]');
       const phoneEl = form.querySelector('[name="phone"]');
-      const emailEl = form.querySelector('[name="email"]');
-      const addressEl = form.querySelector('[name="address"]');
-      const messageEl = form.querySelector('[name="message"]');
+      const businessTypeEl = form.querySelector('[name="businessType"]');
 
       const data = new FormData(form);
       const name = String(data.get('name') || '').trim();
       const phone = String(data.get('phone') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const address = String(data.get('address') || '').trim();
-      const message = String(data.get('message') || '').trim();
+      const businessType = String(data.get('businessType') || '').trim();
 
       const invalidFields = [];
       let errorMsg = '';
@@ -554,24 +552,16 @@ function initAuditForms() {
       const phoneValid = Boolean(phone) && phoneDigits >= 10 && phoneDigits <= 15 && !/[a-zA-Z]/.test(phone);
       if (!phoneValid && phoneEl) invalidFields.push(phoneEl);
 
-      const emailValid = Boolean(email) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!emailValid && emailEl) invalidFields.push(emailEl);
+      if (!businessType && businessTypeEl) invalidFields.push(businessTypeEl);
 
-      if (!address && addressEl) invalidFields.push(addressEl);
-      if (!message && messageEl) invalidFields.push(messageEl);
-
-      if (!name && !phone && !email && !address && !message) {
-        errorMsg = 'Please fill in your Name, Mobile Number, Email ID, Address, and Message / Services.';
+      if (!name && !phone && !businessType) {
+        errorMsg = 'Please enter your Name, WhatsApp Number, and Business Type.';
       } else if (!name) {
         errorMsg = 'Please enter your Name.';
       } else if (!phoneValid) {
-        errorMsg = 'Please enter a valid 10-digit Mobile Number (for example, +91 95340 60356).';
-      } else if (!emailValid) {
-        errorMsg = 'Please enter a valid Email ID (for example, name@yourbusiness.com).';
-      } else if (!address) {
-        errorMsg = 'Please enter your Address (Shop, Village, City, or District).';
-      } else if (!message) {
-        errorMsg = 'Please write which services you need and your message.';
+        errorMsg = 'Please enter a valid 10-digit WhatsApp Number (for example, +91 95340 60356).';
+      } else if (!businessType) {
+        errorMsg = 'Please select or enter your Business Type.';
       }
 
       if (invalidFields.length || errorMsg) {
@@ -586,7 +576,7 @@ function initAuditForms() {
       const originalLabel = submitBtn ? submitBtn.textContent : '';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting Enquiry...';
+        submitBtn.textContent = 'Sending on WhatsApp...';
       }
 
       const refCode = `VB-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
@@ -599,9 +589,7 @@ function initAuditForms() {
             refId: refCode,
             name,
             phone,
-            email,
-            address,
-            message,
+            businessType,
             sourcePage: window.location.pathname || '/index.html',
           });
 
@@ -643,21 +631,19 @@ function initAuditForms() {
 
           if (summaryEl) {
             summaryEl.textContent = savedToSheet
-              ? `Thank you, ${name}. Your enquiry has been saved to our Google Sheet under Reference ${refCode}.`
-              : `Thank you, ${name}. Your enquiry is ready under Reference ${refCode}. Click below to send directly on WhatsApp or Email.`;
+              ? `Dhanyawad ${name}! Your ${businessType} enquiry (${refCode}) is saved. Hum 24 ghante mein WhatsApp par reply karenge.`
+              : `Dhanyawad ${name}! Your ${businessType} enquiry (${refCode}) is ready. Tap WhatsApp below — Hum 24 ghante mein WhatsApp par reply karenge.`;
           }
           if (refEl) {
             refEl.textContent = refCode;
           }
 
           const messageLines = [
-            `Hello Vinny Brother! I submitted an enquiry on your website.`,
+            `Hi Vinny Brother, I want a Free Growth Audit.`,
             `Ref ID: ${refCode}`,
             `Name: ${name}`,
-            `Mobile Number: ${phone}`,
-            `Email ID: ${email}`,
-            `Address: ${address}`,
-            `Message / Services: ${message}`,
+            `WhatsApp Number: ${phone}`,
+            `Business Type: ${businessType}`,
           ];
 
           const encodedBody = encodeURIComponent(messageLines.join('\n'));
@@ -666,7 +652,7 @@ function initAuditForms() {
             waHandoffEl.setAttribute('href', `https://wa.me/${VB_WHATSAPP_NUMBER}?text=${encodedBody}`);
           }
           if (emailHandoffEl) {
-            const subject = encodeURIComponent(`Business Enquiry [${refCode}] — ${name}`);
+            const subject = encodeURIComponent(`Growth Audit Enquiry [${refCode}] — ${name} (${businessType})`);
             emailHandoffEl.setAttribute('href', `mailto:${VB_EMAIL}?subject=${subject}&body=${encodedBody}`);
           }
 
@@ -676,7 +662,7 @@ function initAuditForms() {
       } catch (err) {
         showFormError(
           errorBox,
-          `We could not send your request automatically. Please message us on WhatsApp (+91 95340 60356) or email ${VB_EMAIL}.`
+          `We could not send automatically. Please tap WhatsApp (+91 95340 60356) or email ${VB_EMAIL}.`
         );
       } finally {
         if (submitBtn) {
