@@ -2796,6 +2796,203 @@ input[type="range"] {
   border: 0;
 }
 
+/* ==========================================================================
+   Services & Service-Wise Price Chart (L1-L4 + Signature Founder Branding)
+   ========================================================================== */
+.price-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 860px) {
+  .price-chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+}
+
+.price-chart-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.price-chart-head {
+  background: linear-gradient(135deg, #0b1636 0%, #053ce0 100%);
+  color: #ffffff;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.price-chart-head-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.price-chart-badge {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ff9f1c;
+  color: #0e1628;
+}
+
+.price-chart-head h3 {
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin: 0;
+}
+
+.price-chart-cadence {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #cbd5e1;
+  text-transform: uppercase;
+}
+
+.price-chart-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.price-chart-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.94rem;
+}
+
+.price-chart-row:nth-child(even) {
+  background: var(--bg-subtle);
+}
+
+.price-chart-service {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.price-chart-price {
+  color: var(--accent);
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 419px) {
+  .price-chart-row {
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 16px;
+  }
+}
+
+.price-chart-foot {
+  padding: 16px 18px 18px;
+  margin-top: auto;
+  background: #f8fafd;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.price-chart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 26px;
+}
+
+@media (min-width: 860px) {
+  .signature-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: 26px;
+  }
+}
+
+.why-vb-card {
+  background: #0e1628;
+  color: #ffffff;
+  border: 1px solid #25334d;
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.why-vb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.why-vb-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: #e2e8f0;
+}
+
+.why-vb-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ff9f1c;
+  color: #0e1628;
+  font-weight: 800;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.price-disclaimer-note {
+  margin-top: 22px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
 /* Scroll-Reveal Animations (progressive enhancement when html.js-anim is set) */
 html.js-anim .reveal {
   opacity: 0;

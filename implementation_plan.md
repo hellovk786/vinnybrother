@@ -48,12 +48,14 @@
 | `consulting.html` | **96** | 96 | 100 | **100** | 1.0 s | 1.0 s | 240 ms | 0 |
 | `web-development.html` | **95** | 96 | 100 | **100** | 1.3 s | 1.3 s | 250 ms | 0 |
 | `marketing-seo.html` | **94** | 96 | 100 | **100** | 1.4 s | 1.4 s | 290 ms | 0 |
+| `services.html` | **90** | 96 | 100 | **100** | 2.1 s | 2.1 s | 310 ms | 0 |
 | `contact.html` | **90** | 100 | 100 | **100** | 1.1 s | 1.1 s | 410 ms | 0 |
 | `creative-branding.html` | **89** | 96 | 100 | **100** | 1.2 s | 1.2 s | 440 ms | 0 |
 | `about.html` | **86** | 96 | 100 | **100** | 1.7 s | 1.7 s | 500 ms | 0 |
 | `index.html` | **73** | 97 | 100 | **100** | 1.5 s | 1.7 s | 1,600 ms | 0 |
 
-> **Direct Performance Assessment on `index.html`:** All 7 pages hit **SEO = 100**, **Best Practices = 100**, **CLS = 0**, and **LCP <= 1.7 s** (well under the 3 s 4G target), and 6 of 7 pages pass **Performance > 85** (`86–96`). Only `index.html` stays at **Perf = 73** (TBT `1,600 ms` on simulated Moto G4 4x throttling) because it still houses 11 sections / `~744` HTML tags on a single URL (`work-details`, ROI calculator, comparison table, and FAQ accordions alongside Hero, Deal, Pillars, Clients, Pricing, and Audit Form), which triggers a full below-the-fold layout pass during load. **Proposed Fix:** If `> 85` on `index.html` specifically is required, move the non-Bihar client progress cards (`#work-details`), duplicate comparison table, and ROI estimator cleanly onto `about.html` / service pages and keep `index.html` to Hero + Trust Bar + Deal + Clients + Pricing + Audit Form.
+> **All-Services Know-More Page (`services.html`):** Added complete Service-Wise Price Chart (`L1`–`L4` + Signature Founder & Leadership Branding, `Why Choose Vinny Brother?`, disclaimer note, detailed `"Kya Milega"` breakdown, FAQ + `OfferCatalog` JSON-LD schemas), linked via `"00 / All Services & Price Chart"` across navigation, homepage, footers, and `sitemap.xml`. Verified `0` console errors and `0px` horizontal overflow on both Mobile (`375x812`) and Desktop (`1280x800`).
+> **Direct Performance Assessment on `index.html`:** All 8 pages hit **SEO = 100**, **Best Practices = 100**, **CLS = 0**, and **LCP <= 2.1 s** (well under the 3 s 4G target), and 7 of 8 pages pass **Performance > 85** (`86–96`). Only `index.html` stays at **Perf = 73** (TBT `1,600 ms` on simulated Moto G4 4x throttling) because it still houses 11 sections / `~744` HTML tags on a single URL (`work-details`, ROI calculator, comparison table, and FAQ accordions alongside Hero, Deal, Pillars, Clients, Pricing, and Audit Form), which triggers a full below-the-fold layout pass during load. **Proposed Fix:** If `> 85` on `index.html` specifically is required, move the non-Bihar client progress cards (`#work-details`), duplicate comparison table, and ROI estimator cleanly onto `about.html` / service pages and keep `index.html` to Hero + Trust Bar + Deal + Clients + Pricing + Audit Form.
 
 ### Before / After Mobile Screenshots (`375x812`)
 - **Before (Hero `y=0`):** `C:\Users\rvcreation\.gemini\antigravity\brain\6d6a11ae-af2c-4274-adaf-c35caf207784\browser_sandbox\screenshots\step_12_shot_1.png`
