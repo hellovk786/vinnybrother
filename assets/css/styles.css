@@ -680,7 +680,7 @@ p {
   position: relative;
   overflow: hidden;
   contain: layout style paint;
-  padding-block: 68px 80px;
+  padding-block: 40px 72px;
   border-bottom: 1px solid rgba(96, 165, 250, 0.25);
   background-color: #060b1e;
   color: #ffffff;
@@ -899,17 +899,10 @@ p {
 .vb-slide img {
   width: 100%;
   height: auto;
-  aspect-ratio: 760 / 725;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: center 10%;
+  object-position: center;
   display: block;
-}
-
-@media (min-width: 768px) {
-  .vb-slide img {
-    aspect-ratio: 4 / 3;
-    max-height: 410px;
-  }
 }
 
 .vb-slide-caption {
@@ -946,21 +939,35 @@ p {
   color: #cbd5e1;
 }
 
+.vb-carousel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #070e28;
+  border-top: 1px solid rgba(96, 165, 250, 0.16);
+}
+
+.vb-carousel-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+
 .vb-carousel-arrows {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 5;
   display: flex;
   gap: 8px;
 }
 
 .vb-arrow-btn {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(6, 11, 30, 0.72);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -968,19 +975,6 @@ p {
   cursor: pointer;
   font-weight: 700;
   transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
-}
-
-@media (max-width: 767px) {
-  .vb-carousel-arrows {
-    top: 10px;
-    left: 10px;
-    right: auto;
-    gap: 6px;
-  }
-  .vb-arrow-btn {
-    width: 32px;
-    height: 32px;
-  }
 }
 
 .vb-arrow-btn:hover {
